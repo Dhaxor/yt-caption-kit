@@ -177,7 +177,7 @@ export function createApp({
   app.use("/api", limiter);
 
   if (serveStatic) {
-    app.use(express.static(path.join(__dirname, "public")));
+    app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"] }));
   }
 
   app.get("/api/captions/:videoId", async (req, res) => {
@@ -267,8 +267,8 @@ export function createApp({
   });
 
   if (serveStatic) {
-    app.get("*", (_req, res) => {
-      res.sendFile(path.join(__dirname, "public", "index.html"));
+    app.use((_req, res) => {
+      res.status(404).type("html").send("<!doctype html><html lang=\"en\"><title>Page not found</title><h1>Page not found</h1><a href=\"/\">Return to the transcript downloader</a></html>");
     });
   }
 

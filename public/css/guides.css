@@ -1,0 +1,12 @@
+.guide { max-width: 760px; margin: 0 auto; padding: 3rem 1.25rem 5rem; line-height: 1.7; }
+.guide h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 2rem 0 1rem; }
+.guide h2 { font-size: 1.55rem; margin: 2rem 0 .75rem; }
+.guide p, .guide ol, .guide ul { margin: .75rem 0; }
+.guide ol, .guide ul { padding-left: 1.5rem; }
+.guide li { margin: .45rem 0; }
+.guide a, .format-guides a { color: #a5b4fc; text-decoration: underline; }
+.guide .lead { font-size: 1.15rem; color: var(--text-secondary); }
+.guide pre { overflow-x: auto; background: var(--bg-card); padding: 1rem; border-radius: var(--radius); }
+.guide .guide-cta { display: inline-block; background: #4338ca; color: white; padding: .65rem 1rem; border-radius: var(--radius-sm); text-decoration: none; }
+.format-guides { max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; }
+.format-guides ul { padding-left: 1.5rem; }

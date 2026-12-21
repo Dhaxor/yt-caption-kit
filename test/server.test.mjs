@@ -158,3 +158,26 @@ test("unknown /api paths return a JSON 404, not the SPA document", async () => {
     assert.equal((await res.json()).name, "NotFound");
   });
 });
+
+test("public pages are crawlable and missing URLs return 404", async () => {
+  const app = createApp({ yt: stubYt(), rateLimit: null, serveStatic: true });
+  await withServer(app, async (base) => {
+    const home = await fetch(base);
+    assert.equal(home.status, 200);
+    assert.match(await home.text(), /href="\/guides\/youtube-transcript-to-srt"/);
+    const sitemap = await fetch(base + "/sitemap.xml");
+    assert.equal(sitemap.status, 200);
+    const xml = await sitemap.text();
+    for (const slug of ["youtube-transcript-to-srt", "youtube-transcript-to-text", "youtube-transcript-to-webvtt"]) {
+      const url = "/guides/" + slug;
+      const page = await fetch(base + url);
+      assert.equal(page.status, 200);
+      const html = await page.text();
+      assert.match(html, /<h1>/);
+      assert.ok(html.includes('href="https://getyttranscripts.com' + url + '"'));
+      assert.ok(xml.includes("https://getyttranscripts.com" + url));
+    }
+    assert.equal((await fetch(base + "/not-a-real-page")).status, 404);
+    assert.equal((await fetch(base + "/robots.txt")).status, 200);
+  });
+});

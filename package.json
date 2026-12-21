@@ -62,9 +62,9 @@
   ],
   "scripts": {
     "clean": "node scripts/clean.mjs",
-    "build": "npm run clean && node ./node_modules/typescript/bin/tsc -p tsconfig.json && node ./node_modules/typescript/bin/tsc -p tsconfig.cjs.json && node scripts/finalize-build.mjs",
+    "build": "npm run clean && node scripts/generate-guides.mjs && node ./node_modules/typescript/bin/tsc -p tsconfig.json && node ./node_modules/typescript/bin/tsc -p tsconfig.cjs.json && node scripts/finalize-build.mjs",
     "build:test": "node ./node_modules/typescript/bin/tsc -p tsconfig.test.json",
-    "vercel-build": "node ./node_modules/typescript/bin/tsc -p tsconfig.json",
+    "vercel-build": "node scripts/generate-guides.mjs && node ./node_modules/typescript/bin/tsc -p tsconfig.json",
     "og": "node scripts/generate-og-image.mjs",
     "serve": "npm run build && node server.js",
     "start": "node server.js",
