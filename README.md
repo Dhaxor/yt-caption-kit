@@ -246,3 +246,9 @@ The test suite uses Node's built-in test runner and fixture-driven mocks, so it 
 - Use a **video ID** or a full YouTube **URL** — both are accepted.
 - This package relies on undocumented YouTube endpoints, so breakage is possible if YouTube changes their response format.
 - Proxy support is strongly recommended if you expect high request volume or IP-based blocking.
+
+## Cloudflare Worker preview
+
+The repository includes a Cloudflare Worker with static assets and a Fetch-based transcript API. Build the TypeScript output and deploy the preview with `npm run cloudflare:deploy`. The configured Worker name is `getyttranscripts-seo-preview` and workers.dev responses carry a noindex header.
+
+The preview does not change DNS or the production domain. YouTube may block requests originating from Cloudflare egress. Verify a successful caption listing and download before connecting a production domain. The in-memory rate limit applies per Worker isolate. Configure a Cloudflare rate limiting rule or binding for a production deployment. The current deployment script targets the preview Worker only.
