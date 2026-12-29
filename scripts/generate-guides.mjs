@@ -40,7 +40,7 @@ const guides = [
   }
 ];
 const escape = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const links = guides.map(g => `<li><a href="/guides/${g.slug}">${escape(g.title)}</a></li>`).join("");
+const links = current => guides.filter(g => g !== current).map(g => `<li><a href="/guides/${g.slug}">${escape(g.title)}</a></li>`).join("");
 mkdirSync(path.join(root, "guides"), { recursive: true });
 for (const g of guides) {
   const url = `${origin}/guides/${g.slug}`;
@@ -60,14 +60,15 @@ for (const g of guides) {
 <nav aria-label="Breadcrumb"><a href="/">Get YT Transcripts</a> / Format guide</nav>
 <h1>${escape(g.title)}</h1><p class="lead">${escape(g.intro)}</p>
 <p><a class="guide-cta" href="/#search">Open transcript downloader</a></p>
+<p>Already have an SRT or VTT file? <a href="/tools/subtitle-converter">Convert subtitles to text, SRT or WebVTT</a> on your device.</p>
 <h2>Steps</h2><ol>${g.steps.map(s => `<li>${escape(s)}</li>`).join("")}</ol>
 <h2>${escape(g.heading)}</h2><p>${escape(g.detail)}</p><pre><code>${escape(g.example)}</code></pre>
 <h2>Before you use the file</h2><p>${escape(g.note)}</p>
-<h2>More format guides</h2><ul>${links}</ul>
+<h2>More format guides</h2><ul>${links(g)}</ul>
 </main></body></html>`;
   writeFileSync(path.join(root, "guides", g.slug + ".html"), html + "\n");
 }
-const urls = [origin + "/", ...guides.map(g => `${origin}/guides/${g.slug}`)];
+const urls = [origin + "/", origin + "/tools/subtitle-converter", ...guides.map(g => `${origin}/guides/${g.slug}`)];
 writeFileSync(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url => `  <url><loc>${url}</loc></url>`).join("\n")}

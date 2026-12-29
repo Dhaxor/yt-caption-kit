@@ -6,7 +6,7 @@
 
 :root {
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient: linear-gradient(135deg, #484ec9 0%, #703c98 100%);
   --gradient-warm: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
   --radius: 12px;
   --radius-sm: 8px;
@@ -273,41 +273,22 @@ body {
 
 /* ─── Hero Background ────────────────────────── */
 
-.hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
-
-.hero-orb {
+.hero-bg {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: .35;
-  animation: orbFloat 20s ease-in-out infinite;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at 86% 6%, #818cf823, transparent 60%),
+              radial-gradient(ellipse at 12% 95%, #c084fc1f, transparent 55%);
 }
-
-.orb-1 {
-  width: 500px; height: 500px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  top: -200px; right: -150px;
+.hero, .faq, .features { scroll-margin-top: 4rem; }
+[data-theme="dark"] :is(.gradient-text, .logo-text) {
+  background-image: linear-gradient(115deg, #adbeff, #d4baff);
 }
-
-.orb-2 {
-  width: 350px; height: 350px;
-  background: linear-gradient(135deg, #f093fb, #f5576c);
-  bottom: -150px; left: -100px;
-  animation-delay: -7s;
-}
-
-.orb-3 {
-  width: 250px; height: 250px;
-  background: linear-gradient(135deg, #4facfe, #00f2fe);
-  top: 40%; left: 50%;
-  animation-delay: -14s;
-  opacity: .2;
-}
-
-@keyframes orbFloat {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -30px) scale(1.05); }
-  66% { transform: translate(-20px, 20px) scale(.95); }
+[data-theme="dark"] .hero-subtitle { color: #c1cce0; }
+[data-theme="light"] .hero-subtitle { color: #36445b; }
+[data-theme="light"] .hero .search-input::placeholder { color: #596980; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 /* ─── Results ────────────────────────────────── */

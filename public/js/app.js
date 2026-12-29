@@ -179,6 +179,10 @@
     const msg = err.message || "";
     const code = err.code || "";
     const map = {
+      IpBlocked: {
+        title: "YouTube could not return the captions",
+        message: "This request was blocked. Check the video on YouTube or try again later.",
+      },
       RequestBlocked: {
         title: "Request Blocked by YouTube",
         message: "YouTube is temporarily blocking requests from this server. Please try again shortly.",

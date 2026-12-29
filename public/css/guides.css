@@ -10,3 +10,7 @@
 .guide .guide-cta { display: inline-block; background: #4338ca; color: white; padding: .65rem 1rem; border-radius: var(--radius-sm); text-decoration: none; }
 .format-guides { max-width: 900px; margin: 2rem auto; padding: 0 1.25rem; }
 .format-guides ul { padding-left: 1.5rem; }
+.converter-link { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 .35rem; margin-top: .75rem; color: var(--text-secondary); }
+.converter-link a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; }
+.converter-link a, .tool-link { color: #b6c3ff; text-decoration: underline; text-underline-offset: .18em; }
+[data-theme="light"] :is(.converter-link a, .tool-link, .format-guides a) { color: #4338ca; }

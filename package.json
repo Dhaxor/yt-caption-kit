@@ -69,7 +69,7 @@
     "serve": "npm run build && node server.js",
     "start": "node server.js",
     "check": "node ./node_modules/typescript/bin/tsc -p tsconfig.json --noEmit",
-    "test": "npm run build:test && node --test dist/test/index.test.js test/server.test.mjs test/worker.test.mjs",
+    "test": "npm run build:test && node --test dist/test/index.test.js test/server.test.mjs test/worker.test.mjs test/subtitles.test.mjs",
     "prepack": "npm run build",
     "cloudflare:deploy": "npm run vercel-build && npx --yes wrangler@4.176.1 deploy"
   },

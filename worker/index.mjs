@@ -114,13 +114,19 @@ function limited(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/index.html" || /^\/guides\/[^/]+\.html$/.test(url.pathname)) {
+    if (url.pathname === "/index.html" || /^\/(?:guides|tools)\/[^/]+\.html$/.test(url.pathname)) {
       url.pathname = url.pathname === "/index.html" ? "/" : url.pathname.slice(0, -5);
       return Response.redirect(url.toString(), 308);
     }
-    const response = url.pathname.startsWith("/api/")
+    let response = url.pathname.startsWith("/api/")
       ? limited(request) ? json({ error: "Too many requests. Please slow down.", name: "RateLimited" }, 429, { "Retry-After": "60" }) : await handleApi(request)
       : await env.ASSETS.fetch(request);
+    // The Vercel analytics endpoint only exists on Vercel.
+    if (url.pathname === "/" && response.body && response.headers.get("Content-Type")?.includes("text/html")) {
+      response = new HTMLRewriter()
+        .on("script[data-vercel-analytics]", { element(tag) { tag.remove(); } })
+        .transform(response);
+    }
     const result = new Response(response.body, response);
     result.headers.set("X-Content-Type-Options", "nosniff");
     result.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");

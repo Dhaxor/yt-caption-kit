@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SRT &amp; VTT to Text Converter | Get YT Transcripts</title>
+  <meta name="description" content="Turn SRT or WebVTT subtitles into plain text, or convert between SRT and VTT. Preview and download the result in your browser without uploading your file.">
+  <link rel="canonical" href="https://getyttranscripts.com/tools/subtitle-converter">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Convert SRT or WebVTT subtitles to text">
+  <meta property="og:description" content="Remove timestamps or switch subtitle formats. Your file stays on your device.">
+  <meta property="og:url" content="https://getyttranscripts.com/tools/subtitle-converter">
+  <meta property="og:site_name" content="Get YT Transcripts">
+  <meta name="theme-color" content="#0b1121">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/converter.css">
+  <script type="module" src="/js/converter.js"></script>
+</head>
+<body class="convert">
+  <nav aria-label="Main"><a class="brand" href="/"><span aria-hidden="true">CC</span> Get YT Transcripts</a><a href="/#search">YouTube downloader</a></nav>
+  <main>
+    <header>
+      <h1>SRT &amp; VTT to <span>text converter</span></h1>
+      <p>Remove subtitle timestamps or convert between SRT and WebVTT. Your file stays on this device.</p>
+    </header>
+    <noscript>Enable JavaScript to convert subtitles locally in this browser.</noscript>
+    <div class="panels">
+      <section aria-labelledby="input-heading">
+        <div class="row">
+          <h2 id="input-heading">Your subtitles</h2>
+          <button id="sample" class="link" type="button">Try an example</button>
+        </div>
+        <div class="file-row">
+          <input type="file" id="file" accept=".srt,.vtt,text/vtt,application/x-subrip" aria-label="Open an SRT or VTT file" aria-describedby="size">
+          <span id="size">UTF-8, up to 2 MB</span>
+        </div>
+        <label for="input">Or paste timed captions</label>
+        <textarea id="input" aria-describedby="error" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" dir="auto" placeholder="1&#10;00:00:02,000 --> 00:00:05,250&#10;The camera faces the window."></textarea>
+        <div class="row actions">
+          <button id="convert" type="button" class="action">Convert subtitles</button>
+          <button id="clear" class="link" type="button">Clear</button>
+        </div>
+        <p class="message" id="error" role="alert"></p>
+      </section>
+      <section aria-labelledby="output-heading">
+        <div class="row"><h2 id="output-heading">Converted file</h2></div>
+        <fieldset class="formats">
+          <legend class="sr-only">Output format</legend>
+          <label><input type="radio" name="format" value="txt" checked><span>Text</span></label>
+          <label><input type="radio" name="format" value="srt"><span>SRT</span></label>
+          <label><input type="radio" name="format" value="vtt"><span>WebVTT</span></label>
+        </fieldset>
+        <label for="output">Preview</label>
+        <textarea id="output" rows="7" spellcheck="false" dir="auto" readonly placeholder="Your converted captions will appear here."></textarea>
+        <div class="row actions">
+          <button id="download" class="action" type="button" disabled>Download TXT</button>
+          <button id="copy" class="link" type="button" disabled>Copy</button>
+        </div>
+        <p class="message" id="status" role="status"></p>
+      </section>
+    </div>
+    <article>
+      <h2>Which format should I choose?</h2>
+      <dl>
+        <dt>Plain text (.txt)</dt>
+        <dd>Choose Text for notes or a searchable transcript. Each caption becomes one line. Time codes, cue numbers and styling are removed. Repeated words stay in the text so you can check them yourself.</dd>
+        <dt>SubRip (.srt)</dt>
+        <dd>Choose SRT for a player or editor that requests a numbered subtitle file. For example, the end time <code>00:00:05,250</code> means five and a quarter seconds after the video starts.</dd>
+        <dt>WebVTT (.vtt)</dt>
+        <dd>Choose WebVTT for an HTML video track. The same time becomes <code>00:00:05.250</code> and the file starts with <code>WEBVTT</code>.</dd>
+      </dl>
+      <h2>What happens to my subtitles?</h2>
+      <p>Conversion runs on this page with no upload. Switching between timed formats keeps start and end times, line breaks and overlapping captions. The converter drops styling, positioning, comments and custom cue IDs. Voice tags become speaker labels. Keep the original if you need these details.</p>
+      <p>This tool needs timed subtitles. It cannot create speech transcripts from audio or add timings to plain text. If you have a YouTube link, <a href="/#search">check for available captions</a> first.</p>
+      <h2>How to fix a timing error</h2>
+      <p>Check the caption number in the message. Put each start and end time on one line with a space on either side of the arrow. The end must be later than the start. Leave a blank line before the next caption and put captions in order by start time.</p>
+      <h2>Related guides</h2>
+      <ul>
+        <li><a href="/guides/youtube-transcript-to-text">Save a YouTube transcript as plain text</a></li>
+        <li><a href="/guides/youtube-transcript-to-srt">Download SRT subtitles for a video editor</a></li>
+        <li><a href="/guides/youtube-transcript-to-webvtt">Use WebVTT captions on a website</a></li>
+      </ul>
+      <p>See the <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000569.shtml">Library of Congress guide to SRT</a> and the <a href="https://www.w3.org/TR/webvtt1/">WebVTT specification</a> for the format details.</p>
+    </article>
+  </main>
+</body>
+</html>
